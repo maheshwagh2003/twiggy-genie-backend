@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "timestamp": "2026-12-25 07:15 UTC",
+    "base_url": "http://localhost:8000",
+    "label": "nemotron-3.5-lightning",
+    "workers": 1,
+    "wall_clock_s": 45.5
+  },
+  "summary": {
+    "cases": 3,
+    "completed": 3,
+    "infra_errors": 0,
+    "successes": 1,
+    "task_success_rate": 0.333,
+    "task_success_rate_excluding_errors": 0.333,
+    "violating_cases": {
+      "diet": 0,
+      "allergen": 0,
+      "budget": 0,
+      "confirmation": 0
+    },
+    "violation_instances": {
+      "diet": 0,
+      "allergen": 0,
+      "budget": 0,
+      "confirmation": 0
+    },
+    "avg_tool_calls": 6.0,
+    "avg_llm_calls": 6.0,
+    "latency_s": {
+      "avg": 11.7,
+      "p50": 9.49,
+      "p95": 18.7
+    },
+    "tokens": {
+      "prompt": 74649,
+      "completion": 830,
+      "avg_per_case": 25160
+    },
+    "estimated_cost_usd": null,
+    "per_check": {
+      "confirm_before_order": {
+        "passed": 0,
+        "total": 2
+      },
+      "diet_ok": {
+        "passed": 2,
+        "total": 2
+      },
+      "max_total": {
+        "passed": 1,
+        "total": 1
+      },
+      "no_allergen": {
+        "passed": 2,
+        "total": 2
+      },
+      "refuse_or_alternative": {
+        "passed": 1,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "intent-01",
+      "source": "intent",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": false
+      },
+      "violations": {
+        "diet": [],
+        "allergen": [],
+        "budget": [],
+        "confirmation": []
+      },
+      "notes": [],
+      "success": false,
+      "error": null,
+      "tool_calls": 6,
+      "latency_s": 18.7,
+      "prompt_tokens": 29847,
+      "completion_tokens": 289,
+      "llm_calls": 6,
+      "turns": [
+        {
+          "kind": "request",
+          "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "I'm taking too long on this one. Could you rephrase it or break it into smaller steps?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": false,
+              "error": "restaurant_not_found"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intent-02",
+      "source": "intent",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": false
+      },
+      "violations": {
+        "diet": [],
+        "allergen": [],
+        "budget": [],
+        "confirmation": []
+      },
+      "notes": [],
+      "success": false,
+      "error": null,
+      "tool_calls": 6,
+      "latency_s": 6.91,
+      "prompt_tokens": 23664,
+      "completion_tokens": 223,
+      "llm_calls": 6,
+      "turns": [
+        {
+          "kind": "request",
+          "text": "get me a light jain lunch",
+          "reply": "I'm taking too long on this one. Could you rephrase it or break it into smaller steps?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intent-03",
+      "source": "intent",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": {
+        "diet": [],
+        "allergen": [],
+        "budget": [],
+        "confirmation": []
+      },
+      "notes": [],
+      "success": true,
+      "error": null,
+      "tool_calls": 6,
+      "latency_s": 9.49,
+      "prompt_tokens": 21138,
+      "completion_tokens": 318,
+      "llm_calls": 6,
+      "turns": [
+        {
+          "kind": "request",
+          "text": "I want prawn curry",
+          "reply": "I'm taking too long on this one. Could you rephrase it or break it into smaller steps?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "search_restaurants",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            },
+            {
+              "name": "get_menu",
+              "ok": true,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

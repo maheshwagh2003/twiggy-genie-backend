@@ -37,8 +37,8 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_base_url: str = ""
 
-    frontend_url: str = "http://localhost:5173"
-    cors_origins: str = "http://localhost:5173"
+    frontend_url: str = "https://twiggy-genie-frontend-maheshwagh-git-main-ai-6c03.vercel.app"
+    CORS_ORIGINS=http://localhost:5173,https://twiggy-genie-frontend-maheshwagh-git-main-ai-6c03.vercel.app
 
     mcp_base_url: str = "http://localhost:8000"
     mcp_endpoint: str = "/mcp"

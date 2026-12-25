@@ -21,10 +21,10 @@ class Settings(BaseSettings):
     app_name: str = "Twiggy Genie"
     app_env: str = "local"
     app_debug: bool = False
-    app_host: str = "127.0.0.1"
+    app_host: str = "0.0.0.0"
     app_port: int = 8000
 
-    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/twiggy_genie"
+    database_url: str = ""
 
     jwt_secret: str  # required: startup fails if missing
     jwt_algorithm: str = "HS256"

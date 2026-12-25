@@ -42,7 +42,7 @@ class McpGateway:
     @asynccontextmanager
     async def run(self):
         server = build_mcp_server()
-        self._app = server.streamable_http_app()
+        self._app = McpAuthMiddleware(server.streamable_http_app())
         try:
             async with server.session_manager.run():
                 yield
